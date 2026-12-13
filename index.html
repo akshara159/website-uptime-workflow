@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Uptime Workflow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+     
+      <h1>Website Uptime Workflow</h1>
+      
+    </div>
+    
+  </header>
+
+  <main>
+    <section class="status-grid">
+      <article class="panel status-panel">
+        <p class="muted">Current website status</p>
+        <div id="statusValue" class="status-value unknown">UNKNOWN</div>
+        <p id="lastCheck" class="muted small">No check performed yet</p>
+      </article>
+      <article class="panel">
+        <p class="muted">Incident state</p>
+        <h2 id="incidentValue">No active incident</h2>
+        
+      </article>
+      <article class="panel">
+        <p class="muted">Polling interval</p>
+        <h2>10 seconds</h2>
+        
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Control the mock website</h2></div>
+      </div>
+      <div class="button-row">
+        <button class="success" onclick="setMockStatus('UP')">Set website UP</button>
+        <button class="danger" onclick="setMockStatus('DOWN')">Simulate website DOWN</button>
+        <button class="secondary" onclick="checkNow()">Check now</button>
+        <button class="secondary" id="pollButton" onclick="togglePolling()">Pause polling</button>
+      </div>
+      <p id="actionMessage" class="feedback" aria-live="polite">Automatic polling starts when the page loads.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Workflow stages</h2></div>
+      </div>
+      <div class="workflow">
+        <div><b>Trigger</b><span>Polling event</span></div><i>→</i>
+        <div><b>Validation</b><span>Check input</span></div><i>→</i>
+        <div><b>Transformation</b><span>Normalize status</span></div><i>→</i>
+        <div><b>Decision</b><span>UP / DOWN / recovery</span></div><i>→</i>
+        <div><b>Log</b><span>Save result</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Human approval queue</h2></div>
+      </div>
+      <div id="alertsList" class="empty">No alerts yet. Simulate a failure to create one.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Execution logs</h2></div>
+        <a class="download" href="/api/logs/download">Download CSV</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time (UTC)</th><th>Event</th><th>Status</th><th>Details</th></tr></thead>
+          <tbody id="logsBody"><tr><td colspan="4" class="empty">No logs yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Validation demonstration</h2><p class="muted">Send an intentionally incomplete event to show safe rejection.</p></div>
+      </div>
+      <button class="secondary" onclick="sendInvalidEvent()">Run invalid-event test</button>
+      <p id="validationMessage" class="feedback" aria-live="polite"></p>
+    </section>
+    
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
