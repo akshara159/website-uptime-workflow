@@ -24,34 +24,33 @@ No real company, website, email, messaging service or external action is contact
 
 ## Setup on Windows
 
-1. Extract the ZIP file.
-2. Open the extracted `website_uptime_automation` folder in VS Code.
-3. Open **Terminal → New Terminal**.
-4. Create a virtual environment:
+1. Write the code in a folder in VS Code.
+2. Open **Terminal → New Terminal**.
+3. Create a virtual environment:
 
    ```bash
    py -m venv .venv
    ```
 
-5. Activate it:
+4. Activate it:
 
    ```bash
    .venv\\Scripts\\activate
    ```
 
-6. Install packages:
+5. Install packages:
 
    ```bash
    py -m pip install -r requirements.txt
    ```
 
-7. Run the application:
+6. Run the application:
 
    ```bash
    py app.py
    ```
 
-8. Open this address in your browser:
+7. Open this address in your browser:
 
    `http://127.0.0.1:5000`
 
@@ -91,13 +90,7 @@ Then open `http://127.0.0.1:5000`.
 | Bounded retries | `max_retries=3` in `monitor.py` |
 | Human approval | Approve/reject buttons for pending alerts |
 
-## Important note about the response time
-
-The prototype records `response_time` as `null` because response-time measurement is not needed for the required acceptance checks. The field is included in the event schema and validated.
-
-## Before submission
+## Testing
 
 - Run the demo from a clean start.
 - Check that `logs/uptime_logs.csv` contains the expected events.
-- Add your own name and assessment details to the presentation/implementation notes.
-- Do not commit virtual-environment folders or real secrets to GitHub.
