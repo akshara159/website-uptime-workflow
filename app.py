@@ -2,15 +2,17 @@ from flask import Flask, jsonify, render_template, request, send_file
 from pathlib import Path
 from monitor import UptimeMonitor
 from mock_endpoint import mock_endpoint
+import os
 
 BASE_DIR = Path(__file__).resolve().parent
+PORT = int(os.environ.get("PORT",5000))
 LOG_FILE = BASE_DIR / "logs" / "uptime_logs.csv"
 
 app = Flask(__name__)
 app.register_blueprint(mock_endpoint)
 
 monitor = UptimeMonitor(
-    endpoint_url="http://127.0.0.1:5000/mock/health",
+    endpoint_url=f"http://127.0.0.1:{PORT}/mock/health",
     log_path=LOG_FILE,
     max_retries=3,
     timeout_seconds=2,
@@ -52,4 +54,4 @@ def download_logs():
 if __name__ == "__main__":
     print("Website Uptime Automation is starting.")
     print("Open http://127.0.0.1:5000 in your browser.")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=PORT, debug=False)
